@@ -1,8 +1,9 @@
 name: Fetch Weather Data
 
 on:
-  schedule:
-    - cron: '0 * * * *'  # Every hour
+  # 2026-12-20: hourly schedule disabled (event over, failing runs). To re-enable, restore:
+  #   schedule:
+  #     - cron: '0 * * * *'  # Every hour
   workflow_dispatch:       # Allow manual trigger
 
 jobs:
@@ -33,4 +34,3 @@ jobs:
           git add weather.json
           git diff --staged --quiet || git commit -m "Update weather data $(date -u '+%Y-%m-%d %H:%M UTC')"
           git push
-
